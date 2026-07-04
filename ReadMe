@@ -1,0 +1,3 @@
+pip install -r requirements.txt
+
+""use this to install all the requirements""
