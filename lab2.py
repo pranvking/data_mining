@@ -1,11 +1,12 @@
 import pandas as pd
 import numpy as np
 
+# Creating dataset
 data = {
-    'Name': ['Pranav', 'Sujal','Ramu', 'Riya'],
-    'Age': [20, np.nan, 22, 21],
+    'Name': ['Palpasa', 'Ram', 'Hari', 'Geeta'],
+    'Age': [10, np.nan, 20, 18],
     'City': ['Kathmandu', 'Pokhara', None, 'Bhaktapur'],
-    'Marks': [78, 88, -5, 91]
+    'Marks': [60, 70, -10, 80]
 }
 
 df = pd.DataFrame(data)
@@ -13,24 +14,27 @@ df = pd.DataFrame(data)
 print("========== Original Dataset ==========")
 print(df)
 
-# Handling missing values
-df['Age'].fillna(df['Age'].mean(), inplace=True)
-df['City'].fillna('Unknown', inplace=True)
+# Filling missing Age with mean value
+df['Age'] = df['Age'].fillna(df['Age'].mean())
 
-# Removing invalid marks
+# Filling missing City with 'Unknown'
+df['City'] = df['City'].fillna('Unknown')
+
+# Removing rows with negative marks
 df = df[df['Marks'] >= 0]
 
 print("\n========== Cleaned Dataset ==========")
 print(df)
 
-# Data Integration
+# Additional dataset
 extra_data = {
-    'Name': ['Pranav', 'Sujal', 'Ramu', 'Riya'],
-    'Section': ['A', 'B', 'C',   'A']
+    'Name': ['Palpasa', 'Ram', 'Hari', 'Geeta'],
+    'Section': ['A', 'B', 'C', 'A']
 }
 
 extra_df = pd.DataFrame(extra_data)
 
+# Merging datasets
 merged_df = pd.merge(df, extra_df, on='Name', how='left')
 
 print("\n========== Integrated Dataset ==========")

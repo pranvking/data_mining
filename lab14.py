@@ -1,6 +1,5 @@
 import numpy as np
 from sklearn.cluster import AgglomerativeClustering
-
 X = np.array([
     [1,2],
     [1,4],
@@ -9,10 +8,7 @@ X = np.array([
     [4,4],
     [4,0]
 ])
-
-model = AgglomerativeClustering(n_clusters=2)
-
+model = AgglomerativeClustering(n_clusters=3)
 labels = model.fit_predict(X)
-
 print("Cluster Labels:")
 print(labels)
